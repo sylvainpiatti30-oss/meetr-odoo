@@ -7,15 +7,18 @@
 # Sources communes a Odoo 19 et 20 dans sources/meetr_caisse/commun, seul le
 # gabarit du bouton (meetr_bouton.xml) et le ticket (meetr_ticket.*) changent
 # d'une version a l'autre.
-# Boutique apps.odoo.com : 'images' donne la banniere (2 x 1, 1120 x 560),
+# Boutique apps.odoo.com : nom, resume et description en ANGLAIS (la boutique
+# les affiche et exige l'anglais) ; i18n/fr.po les traduit pour les bases
+# Odoo en francais. Les ecrans du module restent en francais.
+# 'images' donne la banniere (2 x 1, 1120 x 560),
 # la page vient de static/description/index.html. Module GRATUIT sur la
 # boutique (decision de Sylvain, 2026-12-04) : aucune cle 'price' ni
 # 'currency'. Le commercant paie Meetr directement, jamais par Odoo.
 {
-    'name': 'Meetr, fidélité en caisse',
-    'version': '19.0.1.1.0',
-    'summary': "Carte de fidélité Meetr dans la caisse : client par QR, récompense en remise, passage validé à l'encaissement",
-    'description': "Relie la caisse à Meetr avec le code affiché dans Meetr (case « Ma caisse » du tableau de bord). Le caissier retrouve le client par son QR (douchette ou caméra) ou par son nom, voit ses tampons, points ou cagnotte, offre sa récompense en remise avant le paiement, et le passage est validé à l'encaissement. Le ticket de caisse donne le prénom du client et son nouveau solde. Nécessite un compte commerçant Meetr (meetr.fr). Données envoyées à Meetr (api.meetr.fr), seulement une fois la caisse reliée, et pour les ventes associées à un client Meetr : code du client ou texte tapé pour le chercher, montant TTC et référence de la vente, récompense utilisée ; pour un nouveau client inscrit avec son accord, prénom, nom, e-mail, et s'ils sont donnés téléphone et date de naissance. Le détail des articles n'est pas envoyé. Politique de confidentialité : meetr.fr/confidentialite",
+    'name': 'Meetr Loyalty for POS',
+    'version': '19.0.1.1.1',
+    'summary': 'Meetr loyalty card in the Point of Sale: find the customer by QR code or name, give the reward as a discount, record the visit at payment',
+    'description': "Links the Point of Sale to Meetr with the code shown in Meetr (Ma caisse tile of the dashboard). The cashier finds the customer by QR code (barcode scanner or camera) or by name, sees their stamps, points or cash back, gives the reward as a discount before payment, and the visit is recorded when the sale is paid. The receipt shows the customer's first name and new balance. The module screens are in French. Requires a Meetr merchant account (meetr.fr). Learn more: meetr.fr/odoo. Data sent to Meetr (api.meetr.fr), only once the till is linked, and for sales with a Meetr customer: customer code or the text typed to search for them, sale amount including taxes and reference, reward used; for a new customer signed up with their consent: first name, last name, email, and if given phone number and date of birth. Item details are not sent. Privacy policy: meetr.fr/confidentialite",
     'author': 'Meetr',
     'website': 'https://meetr.fr',
     'license': 'LGPL-3',

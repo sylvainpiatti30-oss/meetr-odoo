@@ -451,6 +451,13 @@ export class MeetrCaisse {
                 ),
                 el("label", { class: "o_meetr_etiquette" }, el("span", {}, "Code"), code),
                 el("label", { class: "o_meetr_etiquette" }, el("span", {}, "Nom de cette caisse dans Meetr"), nom),
+                // Ce que la caisse envoie a Meetr (regle de la boutique Odoo :
+                // le dire dans l'application, avant tout envoi). Relier vaut accord.
+                el(
+                    "p",
+                    { class: "o_meetr_note" },
+                    "Une fois reliée, la caisse envoie à Meetr le client cherché, le montant et la référence de ses ventes, et les clients inscrits ici. Voir meetr.fr/confidentialite"
+                ),
             ],
             actions: [
                 { libelle: "Relier", principal: true, action: relier },
