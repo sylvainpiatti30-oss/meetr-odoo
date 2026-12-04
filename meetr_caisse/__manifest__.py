@@ -10,7 +10,8 @@
 # Boutique apps.odoo.com : nom, resume et description en ANGLAIS (la boutique
 # les affiche et exige l'anglais) ; i18n/fr.po les traduit pour les bases
 # Odoo en francais. Les ecrans du module restent en francais.
-# 'images' donne la banniere (2 x 1, 1120 x 560),
+# 'images' donne la banniere, un GIF anime (2 x 1, 1120 x 560) fait par
+# boutique\animations\rendre.mjs (la boutique sert le fichier tel quel),
 # la page vient de static/description/index.html. Module GRATUIT sur la
 # boutique (decision de Sylvain, 2026-12-04) : aucune cle 'price' ni
 # 'currency'. Le commercant paie Meetr directement, jamais par Odoo.
@@ -41,7 +42,7 @@
             'meetr_caisse/static/src/meetr_ticket.xml',
         ],
     },
-    'images': ['static/description/banner.png'],
+    'images': ['static/description/banner.gif'],
     'installable': True,
     'application': False,
 }
