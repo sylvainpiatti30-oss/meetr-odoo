@@ -45,6 +45,14 @@ import { CameraQr, cameraDisponible } from "@meetr_caisse/meetr_camera";
 
 const SEPT_JOURS = 7 * 86400000;
 
+/**
+ * Pas encore de compte Meetr : la page d'inscription de meetr.fr, dans un
+ * nouvel onglet. Compte, carte bancaire et programme de fidelite se reglent
+ * sur Meetr, jamais dans Odoo, et la caisse n'envoie rien en l'ouvrant.
+ * utm_* : compter dans Meetr les commercants venus de la caisse Odoo.
+ */
+const INSCRIPTION_MEETR = "https://meetr.fr/register?utm_source=odoo&utm_medium=caisse&utm_campaign=meetr_caisse";
+
 const pluriel = (n, un, plusieurs) => `${n} ${Math.abs(n) > 1 ? plusieurs : un}`;
 
 export class MeetrCaisse {
@@ -444,9 +452,29 @@ export class MeetrCaisse {
             titre: "Relier la caisse à Meetr",
             corps: [
                 message && el("div", { class: "o_meetr_alerte" }, message),
+                // Premiere liaison seulement : apres une coupure, le compte existe deja.
+                // Texte repris de la page d'accueil de meetr.fr (4 decembre 2026) :
+                // si l'offre change, il faut une nouvelle version du module.
+                !message &&
+                    el(
+                        "div",
+                        { class: "o_meetr_inscription" },
+                        el(
+                            "p",
+                            {},
+                            el("strong", {}, "Pas encore de compte Meetr ?"),
+                            " Créez-le sur meetr.fr : prêt en 2 minutes, sans abonnement, 5 premiers clients offerts."
+                        ),
+                        el(
+                            "button",
+                            { type: "button", class: "btn btn-dark o_meetr_inscrire", onclick: () => this.ouvrirInscription() },
+                            "Créer mon compte Meetr"
+                        )
+                    ),
                 el(
                     "p",
                     {},
+                    !message && el("strong", {}, "Déjà sur Meetr ? "),
                     "Dans Meetr, ouvrez la case « Ma caisse » du tableau de bord, et touchez « Relier ma caisse ». Tapez ici le code affiché."
                 ),
                 el("label", { class: "o_meetr_etiquette" }, el("span", {}, "Code"), code),
@@ -464,6 +492,20 @@ export class MeetrCaisse {
                 { libelle: "Annuler", action: () => this.fenetre.fermer() },
             ],
         });
+    }
+
+    /** meetr.fr dans un nouvel onglet. Navigateur qui le bloque : l'adresse a taper ailleurs. */
+    ouvrirInscription() {
+        // Pas de "noopener" dans window.open : il renverrait toujours null et
+        // on ne saurait plus si l'onglet a ete bloque (kiosque, appli mobile).
+        const onglet = window.open(INSCRIPTION_MEETR, "_blank");
+        if (onglet) {
+            onglet.opener = null;
+        } else {
+            this.fenetre?.erreur(
+                "La caisse n'a pas pu ouvrir la page. Sur un ordinateur ou un téléphone, allez sur meetr.fr/register pour créer votre compte, puis revenez ici avec le code."
+            );
+        }
     }
 
     async relier(codeTape, nomTape) {

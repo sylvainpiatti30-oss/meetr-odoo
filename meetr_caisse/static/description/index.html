@@ -49,6 +49,15 @@
 </section>
 
 <section class="pb-5">
+    <div style="border:1px solid #CFE3D8; background-color:#F4F9F6; border-radius:20px; padding:26px 28px;">
+        <p style="color:#0E0E0F; font-size:19px; font-weight:800; margin:0 0 8px 0;">A Meetr merchant account is required</p>
+        <p style="color:#4A4A4A; font-size:16px; line-height:1.6; margin:0;">
+            Meetr is a digital loyalty card service for shops in France, and this module links your Odoo Point of Sale to it. No account yet? The till's linking window has a <strong>Cr&eacute;er mon compte Meetr</strong> button: it opens meetr.fr in a new tab, where you create your account and your loyalty card. Then come back and type the code from the Ma caisse tile.
+        </p>
+    </div>
+</section>
+
+<section class="pb-5">
     <div class="text-center">
         <h3 style="color:#0E0E0F; font-size:32px; font-weight:800; letter-spacing:-0.6px; margin:0 0 10px 0;">Everything happens at the till</h3>
         <p style="color:#5B5B5B; font-size:18px; margin:0 0 32px 0;">Your cashier never leaves the Point of Sale.</p>
@@ -102,12 +111,22 @@
 <section class="pb-5">
     <div class="text-center">
         <h3 style="color:#0E0E0F; font-size:32px; font-weight:800; letter-spacing:-0.6px; margin:0 0 10px 0;">How it works</h3>
-        <p style="color:#5B5B5B; font-size:18px; margin:0 0 36px 0;">Four steps, from linking the till to the printed receipt.</p>
+        <p style="color:#5B5B5B; font-size:18px; margin:0 0 36px 0;">From your Meetr account to the printed receipt.</p>
     </div>
 
     <div class="row mb-5">
         <div class="col-12 col-lg-10 offset-lg-1">
             <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 01</p>
+            <p style="color:#0E0E0F; font-size:24px; font-weight:800; letter-spacing:-0.3px; margin:0 0 10px 0;">Create your Meetr account</p>
+            <p style="color:#4A4A4A; font-size:16px; line-height:1.6; margin:0;">
+                At meetr.fr, or with the Cr&eacute;er mon compte Meetr button of the till. You choose your loyalty card there: stamps, points, cash back or discount, and the reward.
+            </p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 col-lg-10 offset-lg-1">
+            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 02</p>
             <p style="color:#0E0E0F; font-size:24px; font-weight:800; letter-spacing:-0.3px; margin:0 0 10px 0;">Link the till once</p>
             <p style="color:#4A4A4A; font-size:16px; line-height:1.6; margin:0 0 22px 0;">
                 In Meetr, open the Ma caisse tile of the dashboard and tap &laquo; Relier ma caisse &raquo;: a code is shown for ten minutes. In the Odoo Point of Sale, tap Meetr and type this code. Each till device is linked once and appears in Meetr, where you can unlink it.
@@ -118,7 +137,7 @@
 
     <div class="row mb-5">
         <div class="col-12 col-md-6 mb-3">
-            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 02</p>
+            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 03</p>
             <p style="color:#0E0E0F; font-size:24px; font-weight:800; letter-spacing:-0.3px; margin:0 0 10px 0;">Find the customer</p>
             <p style="color:#4A4A4A; font-size:16px; line-height:1.6; margin:0 0 12px 0;">
                 With a barcode scanner, scan the customer's QR code at any time during the sale: their card opens by itself. Without a scanner, the tablet camera reads it.
@@ -134,7 +153,7 @@
 
     <div class="row mb-5">
         <div class="col-12 col-md-6 mb-3">
-            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 03</p>
+            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 04</p>
             <p style="color:#0E0E0F; font-size:24px; font-weight:800; letter-spacing:-0.3px; margin:0 0 10px 0;">New customer? Sign them up on the spot</p>
             <p style="color:#4A4A4A; font-size:16px; line-height:1.6; margin:0 0 12px 0;">
                 First name, last name, email and the customer's consent box: the card is created without leaving the till. Phone number and date of birth are optional.
@@ -150,7 +169,7 @@
 
     <div class="row">
         <div class="col-12 col-lg-10 offset-lg-1">
-            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 04</p>
+            <p style="color:#3A8A6D; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 8px 0;">STEP 05</p>
             <p style="color:#0E0E0F; font-size:24px; font-weight:800; letter-spacing:-0.3px; margin:0 0 10px 0;">Reward, pay, print</p>
             <p style="color:#4A4A4A; font-size:16px; line-height:1.6; margin:0 0 22px 0;">
                 When a reward is available, it goes on the receipt before payment: a free item, an amount, or nothing on the receipt if the gift is handed over separately. Take payment as usual: the visit is recorded in Meetr and the receipt prints the customer's first name and new balance.
@@ -213,18 +232,21 @@
             <div class="col-12 col-md-5 mb-4">
                 <p style="color:#5FC79F; font-size:14px; font-weight:800; letter-spacing:1.4px; margin:0 0 10px 0;">PRICING</p>
                 <h3 style="color:#F6F3EC; font-size:32px; font-weight:800; line-height:1.15; letter-spacing:-0.6px; margin:0 0 14px 0;">Free module. Simple Meetr pricing.</h3>
-                <p style="color:#B9B4AA; font-size:16px; line-height:1.6; margin:0;">The module is free for Odoo 19 and 20. It needs a Meetr merchant account, opened at meetr.fr. You pay Meetr directly, never through Odoo.</p>
+                <p style="color:#B9B4AA; font-size:16px; line-height:1.6; margin:0;">The module is free for Odoo 19 and 20. It needs a Meetr merchant account, opened at meetr.fr. You pay Meetr directly, never through Odoo: you only pay when the loyalty card brings you a new customer.</p>
             </div>
             <div class="col-12 col-md-6 offset-md-1">
                 <div style="border-bottom:1px solid #2A2A2C; padding:16px 0;">
-                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; No subscription</p>
+                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0 0 4px 0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; &euro;0.80 excl. VAT per new customer</p>
+                    <p style="color:#8A857C; font-size:15px; margin:0;">Only when a new customer joins your loyalty card.</p>
                 </div>
                 <div style="border-bottom:1px solid #2A2A2C; padding:16px 0;">
-                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; Your first 5 customers are free</p>
+                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; Never on their next visits</p>
+                </div>
+                <div style="border-bottom:1px solid #2A2A2C; padding:16px 0;">
+                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; No subscription, no commitment</p>
                 </div>
                 <div style="padding:16px 0 0 0;">
-                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0 0 4px 0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; Then &euro;0.80 excl. VAT per new customer</p>
-                    <p style="color:#8A857C; font-size:15px; margin:0;">Only when a new customer joins your card. Returning customers cost nothing.</p>
+                    <p style="color:#F6F3EC; font-size:19px; font-weight:700; margin:0;"><span style="color:#5FC79F;">&#10003;</span>&nbsp; Free module, billed by Meetr, not by Odoo</p>
                 </div>
             </div>
         </div>
@@ -273,7 +295,7 @@
             <li style="margin-bottom:0;">to sign up a new customer, with their consent: first name, last name, email, and if given their phone number and date of birth, with the sale amount.</li>
         </ul>
         <p style="color:#4A4A4A; font-size:15px; line-height:1.6; margin:0 0 12px 0;">
-            The module's linking window says it too, before anything is sent: typing the code from your own Meetr account is your agreement. The detail of the items sold is not sent. The module collects no usage statistics. The till key and the visits waiting to be sent stay in the browser of the till device.
+            The module's linking window says it too, before anything is sent: typing the code from your own Meetr account is your agreement. The Cr&eacute;er mon compte Meetr button only opens meetr.fr in a new tab: the till sends nothing to Meetr when you tap it. The detail of the items sold is not sent. The module collects no usage statistics. The till key and the visits waiting to be sent stay in the browser of the till device.
         </p>
         <p style="color:#4A4A4A; font-size:15px; margin:0;">Meetr privacy policy (in French): meetr.fr/confidentialite</p>
     </div>
@@ -299,7 +321,7 @@
 <section class="pb-4">
     <div class="text-center" style="background-color:#EAF3EE; border-radius:28px; padding:48px 28px;">
         <h3 style="color:#0E0E0F; font-size:34px; font-weight:800; line-height:1.15; letter-spacing:-0.8px; margin:0 0 14px 0;">Ready for your next customer</h3>
-        <p style="color:#3D4A44; font-size:18px; line-height:1.55; margin:0 0 24px 0;">Open your Meetr merchant account at meetr.fr, install the module, and link your till with the code from the Ma caisse tile.</p>
+        <p style="color:#3D4A44; font-size:18px; line-height:1.55; margin:0 0 24px 0;">Install the module, create your Meetr account from the till or at meetr.fr, and link your till with the code from the Ma caisse tile.</p>
         <p style="margin:0;">
             <span style="display:inline-block; background-color:#0E0E0F; color:#ffffff; font-size:13px; font-weight:700; letter-spacing:1.4px; padding:9px 16px; border-radius:999px; margin:0 4px 6px 4px;">FREE MODULE</span>
             <span style="display:inline-block; background-color:#ffffff; color:#0E0E0F; font-size:13px; font-weight:700; letter-spacing:1.4px; padding:8px 16px; border-radius:999px; border:1px solid #CFE3D8; margin:0 4px 6px 4px;">NO SUBSCRIPTION</span>
