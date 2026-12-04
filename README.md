@@ -2,7 +2,7 @@
 
 The Meetr loyalty card in the Odoo 20 Point of Sale: find the customer by QR code or by name, put the reward on the receipt as a discount, record the visit when the sale is paid, and print the customer's first name and new balance on the receipt.
 
-- Module: `meetr_caisse`, version 20.0.1.1.2, license LGPL-3. The module screens are in French.
+- Module: `meetr_caisse`, version 20.0.1.1.3, license LGPL-3. The module screens are in French.
 - A Meetr merchant account is required: https://meetr.fr
 - Learn more (in French): https://meetr.fr/odoo/
 - No Python code (JavaScript, XML and data only): it can also be imported on Odoo Online, in developer mode, with Apps then Import Module.
