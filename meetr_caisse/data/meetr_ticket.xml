@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Odoo 20 : le client Meetr sur le ticket de caisse, sous le total et les
+    paiements, avant le pied de ticket. « meetr » n'existe que dans la caisse
+    (meetr_ticket.js) : le ticket telecharge ou envoye par le serveur reste
+    celui d'Odoo. Pas sur le ticket sans prix.
+-->
+<odoo>
+    <template id="ticket_fidelite_meetr" inherit_id="point_of_sale.pos_order_receipt">
+        <xpath expr="//div[@name='before-footer']" position="before">
+            <div t-if="meetr and not conditions['basic_receipt']" name="meetr_fidelite" class="w-100 text-center text-normal mb-3">
+                <div class="text-bold">Fidélité Meetr · <t t-out="meetr['prenom']"/></div>
+                <t t-if="meetr['lignes']">
+                    <div t-foreach="meetr['lignes']" t-as="ligne"><t t-out="ligne"/></div>
+                </t>
+                <div t-else="">Votre solde est dans l'appli Meetr</div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

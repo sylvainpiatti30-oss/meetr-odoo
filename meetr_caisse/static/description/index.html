@@ -1,0 +1,164 @@
+<section class="pt-4 pb-5">
+    <div class="row">
+        <div class="col-12 col-lg-10 offset-lg-1 text-center">
+            <h2 style="color:#1d1d1d; font-size:34px; font-weight:700; margin:0 0 12px 0;">Meetr, fidélité en caisse</h2>
+            <p style="color:#4a4a4a; font-size:19px; margin:0 0 28px 0;">
+                La carte de fidélité Meetr dans le Point de Vente d'Odoo. Le client est retrouvé par son QR ou par son nom, sa récompense est posée sur le ticket, et son passage est validé à l'encaissement.
+            </p>
+        </div>
+        <div class="col-12 text-center">
+            <img src="ecran_caisse_reliee.png" class="img-fluid border rounded" alt="La caisse Odoo reliée à Meetr, avec le bouton Meetr sous la vente">
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="border rounded" style="border-color:#d8d2c4; padding:24px;">
+        <p style="color:#1d1d1d; font-size:19px; font-weight:700; margin:0 0 8px 0;">Un compte commerçant Meetr est nécessaire</p>
+        <p style="color:#3d3d3d; font-size:16px; margin:0;">
+            Meetr est un service de carte de fidélité digitale pour les commerçants en France. Ce module relie votre caisse Odoo à votre compte Meetr, et ne fonctionne pas sans lui. Le compte commerçant s'ouvre sur meetr.fr.
+        </p>
+        <p style="color:#3d3d3d; font-size:16px; margin:8px 0 0 0;">En savoir plus : meetr.fr/odoo</p>
+    </div>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 20px 0;">Ce que fait le module</h3>
+    <ul style="color:#3d3d3d; font-size:16px; padding-left:20px; margin:0;">
+        <li style="margin-bottom:8px;">Un bouton <strong>Meetr</strong> dans la caisse, à côté du bouton Client.</li>
+        <li style="margin-bottom:8px;">La caisse est reliée à Meetr par un code, obtenu dans la case <strong>Ma caisse</strong> du tableau de bord Meetr.</li>
+        <li style="margin-bottom:8px;">Le client est retrouvé par son QR, lu par une douchette ou par la caméra de la tablette, ou par son nom.</li>
+        <li style="margin-bottom:8px;">Un nouveau client peut être inscrit depuis la caisse, avec son accord.</li>
+        <li style="margin-bottom:8px;">Les quatre systèmes de fidélité de Meetr sont suivis : tampons, points, cagnotte en euros et remise en pourcentage.</li>
+        <li style="margin-bottom:8px;">La récompense est posée en remise sur le ticket, avec la bonne TVA.</li>
+        <li style="margin-bottom:8px;">Le passage est validé à l'encaissement, même si internet coupe un instant : il attend dans une file et part dès que la connexion revient.</li>
+        <li style="margin-bottom:0;">Le ticket imprimé donne le prénom du client et son nouveau solde.</li>
+    </ul>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 8px 0;">1. Relier la caisse</h3>
+    <p style="color:#3d3d3d; font-size:16px; margin:0 0 20px 0;">
+        Dans Meetr, ouvrez la case Ma caisse du tableau de bord et touchez « Relier ma caisse » : un code s'affiche pour dix minutes. Dans la caisse Odoo, touchez Meetr et tapez ce code. Chaque appareil de caisse se relie une fois et apparaît à part dans Meetr, où vous pouvez le délier.
+    </p>
+    <img src="ecran_ma_caisse.png" class="img-fluid border rounded" alt="La page Ma caisse de Meetr, avec le bouton Relier ma caisse">
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 8px 0;">2. Retrouver le client</h3>
+    <div class="row">
+        <div class="col-md-6">
+            <p style="color:#3d3d3d; font-size:16px; margin:0 0 12px 0;">
+                Avec une douchette, scannez le QR du client à tout moment de la vente : sa fiche s'ouvre toute seule. Sans douchette, la caméra de la tablette lit le QR.
+            </p>
+            <p style="color:#3d3d3d; font-size:16px; margin:0 0 20px 0;">
+                Le client n'a pas son téléphone ? Tapez son nom : la liste se remplit pendant la frappe. Le code écrit sous son QR marche aussi.
+            </p>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="ecran_recherche.png" class="img-fluid" alt="Recherche d'un client Meetr par son nom depuis la caisse">
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 8px 0;">3. Inscrire un nouveau client</h3>
+    <div class="row">
+        <div class="col-md-6">
+            <p style="color:#3d3d3d; font-size:16px; margin:0 0 12px 0;">
+                Prénom, nom, e-mail et la case de consentement du client : sa carte est créée sans quitter la caisse. Téléphone et date de naissance sont facultatifs.
+            </p>
+            <p style="color:#3d3d3d; font-size:16px; margin:0 0 20px 0;">
+                Il reçoit un e-mail de Meetr pour retrouver sa carte. Son premier passage est validé avec le montant de la vente en cours.
+            </p>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="ecran_nouveau_client.png" class="img-fluid" alt="Inscription d'un nouveau client Meetr depuis la caisse">
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 8px 0;">4. Offrir la récompense</h3>
+    <p style="color:#3d3d3d; font-size:16px; margin:0 0 20px 0;">
+        La fiche du client suit le système de votre carte Meetr. Quand une récompense est disponible, elle se pose sur le ticket avant le paiement : un article offert, un montant, ou rien sur le ticket si le cadeau est remis à part.
+    </p>
+    <div class="row">
+        <div class="col-md-6 text-center" style="margin-bottom:16px;">
+            <img src="ecran_carte_pleine.png" class="img-fluid" alt="Fiche d'un client Meetr avec une carte à tampons pleine">
+        </div>
+        <div class="col-md-6 text-center" style="margin-bottom:16px;">
+            <img src="ecran_offrir.png" class="img-fluid" alt="Choix de la récompense à poser sur le ticket">
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <ul style="color:#3d3d3d; font-size:16px; padding-left:20px; margin:8px 0 20px 0;">
+                <li style="margin-bottom:8px;"><strong>Tampons</strong> : la carte pleine donne sa récompense.</li>
+                <li style="margin-bottom:8px;"><strong>Points</strong> : le solde et les récompenses que le client peut déjà prendre.</li>
+                <li style="margin-bottom:8px;"><strong>Cagnotte</strong> : vous déduisez le montant voulu, en euros.</li>
+                <li style="margin-bottom:0;"><strong>Remise</strong> : le pourcentage de votre carte s'applique à la vente et suit le panier.</li>
+            </ul>
+        </div>
+        <div class="col-md-6 text-center">
+            <img src="ecran_cagnotte.png" class="img-fluid" alt="Cagnotte Meetr déduite de la vente en remise">
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 8px 0;">5. Encaisser, comme d'habitude</h3>
+    <p style="color:#3d3d3d; font-size:16px; margin:0 0 20px 0;">
+        Le passage est validé dans Meetr au moment du paiement. Si internet coupe à cet instant, il attend dans la caisse et part tout seul dès que la connexion revient. Sur le ticket imprimé, le client lit son prénom et son nouveau solde.
+    </p>
+    <div class="row">
+        <div class="col-md-6 text-center" style="margin-bottom:16px;">
+            <p style="color:#6b6b6b; font-size:14px; margin:0 0 8px 0;">Carte à tampons</p>
+            <img src="ticket_tampons.png" class="img-fluid border rounded" alt="Bas d'un ticket de caisse : fidélité Meetr, tampons du client">
+        </div>
+        <div class="col-md-6 text-center" style="margin-bottom:16px;">
+            <p style="color:#6b6b6b; font-size:14px; margin:0 0 8px 0;">Cagnotte</p>
+            <img src="ticket_cagnotte.png" class="img-fluid border rounded" alt="Bas d'un ticket de caisse : fidélité Meetr, cagnotte du client">
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 12px 0;">Installation</h3>
+    <ul style="color:#3d3d3d; font-size:16px; padding-left:20px; margin:0;">
+        <li style="margin-bottom:8px;">Pour Odoo 19 et Odoo 20, avec l'application Point de Vente.</li>
+        <li style="margin-bottom:8px;">Le module ne contient aucun code Python : seulement du JavaScript, du XML et des données.</li>
+        <li style="margin-bottom:8px;"><strong>Odoo Online</strong> : téléchargez le module ici, activez le mode développeur, puis Applications, Importer un module, et choisissez le fichier .zip.</li>
+        <li style="margin-bottom:8px;"><strong>Odoo.sh ou votre serveur</strong> : copiez le dossier meetr_caisse avec vos autres modules, mettez à jour la liste des applications, puis installez « Meetr, fidélité en caisse ».</li>
+        <li style="margin-bottom:0;">Ensuite, ouvrez la caisse, touchez Meetr et reliez la caisse avec le code de la case Ma caisse.</li>
+    </ul>
+</section>
+
+<section class="pb-5">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 12px 0;">Données échangées avec Meetr</h3>
+    <p style="color:#3d3d3d; font-size:16px; margin:0 0 12px 0;">
+        Le module ne communique qu'avec Meetr (api.meetr.fr). Rien ne part avant que vous ayez relié la caisse avec le code de votre compte Meetr, et une vente n'est envoyée que si vous lui avez associé un client Meetr. Le module envoie :
+    </p>
+    <ul style="color:#3d3d3d; font-size:16px; padding-left:20px; margin:0 0 12px 0;">
+        <li style="margin-bottom:6px;">pour relier la caisse : le code affiché dans Meetr, le nom donné à la caisse et la version d'Odoo ;</li>
+        <li style="margin-bottom:6px;">pour retrouver un client : le code lu dans son QR, ou le texte tapé pour le chercher ;</li>
+        <li style="margin-bottom:6px;">pour une récompense : le code du client, la référence de la vente, et la récompense choisie ou le montant déduit ;</li>
+        <li style="margin-bottom:6px;">à l'encaissement : le code du client, le montant de la vente toutes taxes comprises et sa référence ;</li>
+        <li style="margin-bottom:0;">pour inscrire un nouveau client, avec son accord : son prénom, son nom, son e-mail, et s'ils sont donnés son téléphone et sa date de naissance, avec le montant de la vente.</li>
+    </ul>
+    <p style="color:#3d3d3d; font-size:16px; margin:0 0 12px 0;">
+        Le détail des articles vendus n'est pas envoyé. Le module ne collecte aucune statistique d'utilisation. La clé de la caisse et les passages en attente restent dans le navigateur de l'appareil de caisse.
+    </p>
+    <p style="color:#3d3d3d; font-size:16px; margin:0;">
+        Politique de confidentialité de Meetr : meetr.fr/confidentialite
+    </p>
+</section>
+
+<section class="pb-4">
+    <h3 style="color:#1d1d1d; font-size:26px; font-weight:700; margin:0 0 12px 0;">Bon à savoir</h3>
+    <ul style="color:#3d3d3d; font-size:16px; padding-left:20px; margin:0;">
+        <li style="margin-bottom:8px;">Conçu pour les commerces en France, avec une caisse en euros.</li>
+        <li style="margin-bottom:8px;">La caisse a besoin d'internet pour retrouver un client. Un passage déjà encaissé, lui, attend le retour de la connexion.</li>
+        <li style="margin-bottom:0;">Une question sur Meetr ou sur ce module : la case Support de votre tableau de bord Meetr.</li>
+    </ul>
+</section>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Odoo 20 : bouton « Meetr » juste apres celui du client, dans la barre
+     toujours visible (bloc « !this.props.showRemainingButtons »). Sur
+     telephone, la barre n'existe pas : le bouton va dans la fenetre des
+     actions (bouton « ⋮ »), comme « Note ». Il affiche le prenom du client
+     Meetr pose sur la vente. -->
+<templates id="template" xml:space="preserve">
+    <t t-name="meetr_caisse.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button class="btn btn-secondary btn-lg lh-lg text-truncate o_meetr_bouton" t-on-click="() => this.clickMeetr()">
+                <t t-out="this.libelleMeetr"/>
+            </button>
+        </xpath>
+        <xpath expr="//div[hasclass('control-buttons-modal')]" position="inside">
+            <t t-if="this.pos.isSmallProductScreen" t-call="point_of_sale.controlButton"
+                btnText="this.libelleMeetr"
+                btnClasses="'btn-secondary o_meetr_bouton '"
+                onClick="() => this.clickMeetr()"/>
+        </xpath>
+    </t>
+</templates>
