@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Odoo 19 : le client Meetr sur le ticket de caisse, sous le total et les
+     paiements, avant le pied de ticket. Pas sur le ticket sans prix. -->
+<templates id="template" xml:space="preserve">
+    <t t-name="meetr_caisse.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('before-footer')]" position="before">
+            <t t-set="meetrTicket" t-value="ticketMeetr"/>
+            <div t-if="meetrTicket" class="o_meetr_ticket pt-3 text-center">
+                <div class="fw-bolder">Fidélité Meetr · <t t-esc="meetrTicket.prenom"/></div>
+                <t t-if="meetrTicket.lignes">
+                    <div t-foreach="meetrTicket.lignes" t-as="ligne" t-key="ligne_index" t-esc="ligne"/>
+                </t>
+                <div t-else="">Votre solde est dans l'appli Meetr</div>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Odoo 19 : bouton « Meetr » juste apres celui du client. Meme condition
+     que le bouton « Note » : dans la barre de la vente, et sur telephone
+     dans la fenetre des actions (bouton « ⋮ »), ou la barre n'existe pas.
+     Il affiche le prenom du client Meetr pose sur la vente. -->
+<templates id="template" xml:space="preserve">
+    <t t-name="meetr_caisse.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-if="!props.showRemainingButtons || (this.pos.isSmallProductScreen and props.showRemainingButtons)" t-att-class="buttonClass" class="text-truncate o_meetr_bouton" t-on-click="() => this.clickMeetr()">
+                <t t-esc="this.libelleMeetr"/>
+            </button>
+        </xpath>
+    </t>
+</templates>
