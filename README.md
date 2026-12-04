@@ -1,11 +1,11 @@
-# Meetr, fidélité en caisse (Odoo 20)
+# Meetr Loyalty for POS (Odoo 20)
 
-La carte de fidélité Meetr dans le Point de Vente d'Odoo 20 : le client est retrouvé par son QR ou par son nom, sa récompense est posée en remise sur le ticket, son passage est validé à l'encaissement, et le ticket imprimé donne son prénom et son nouveau solde.
+The Meetr loyalty card in the Odoo 20 Point of Sale: find the customer by QR code or by name, put the reward on the receipt as a discount, record the visit when the sale is paid, and print the customer's first name and new balance on the receipt.
 
-- Module : `meetr_caisse`, version 20.0.1.1.0, licence LGPL-3.
-- Un compte commerçant Meetr est nécessaire : https://meetr.fr
-- En savoir plus : https://meetr.fr/odoo
-- Module sans Python (JavaScript, XML et données) : il s'importe aussi sur Odoo Online, en mode développeur, par Applications puis Importer un module.
-- Une branche par version d'Odoo : `19.0` pour Odoo 19, `20.0` pour Odoo 20.
+- Module: `meetr_caisse`, version 20.0.1.1.1, license LGPL-3. The module screens are in French.
+- A Meetr merchant account is required: https://meetr.fr
+- Learn more (in French): https://meetr.fr/odoo/
+- No Python code (JavaScript, XML and data only): it can also be imported on Odoo Online, in developer mode, with Apps then Import Module.
+- One branch per Odoo version: `19.0` for Odoo 19, `20.0` for Odoo 20.
 
-Fonctions, installation et données échangées avec Meetr : `meetr_caisse/static/description/index.html`.
+Features, installation and data exchanged with Meetr: `meetr_caisse/static/description/index.html`.
