@@ -53,6 +53,17 @@ const SEPT_JOURS = 7 * 86400000;
  */
 const INSCRIPTION_MEETR = "https://meetr.fr/register?utm_source=odoo&utm_medium=caisse&utm_campaign=meetr_caisse";
 
+/**
+ * Carte bancaire du commerce (1.1.3) : page « Tarif et facture » de
+ * meetr.fr, ou est le formulaire. Sans connexion, Meetr passe par sa page
+ * de connexion puis par le tableau de bord, qui ouvre ce meme formulaire
+ * quand la carte est demandee. Jamais de paiement dans Odoo.
+ */
+const CARTE_MEETR = "https://meetr.fr/billing?utm_source=odoo&utm_medium=caisse&utm_campaign=carte_bancaire";
+
+/** Clients offerts restants a partir desquels la caisse previent (acces.clients_offerts). */
+const PREVENIR_OFFERTS = 2;
+
 const pluriel = (n, un, plusieurs) => `${n} ${Math.abs(n) > 1 ? plusieurs : un}`;
 
 export class MeetrCaisse {
@@ -362,7 +373,7 @@ export class MeetrCaisse {
                     "Cette caisse n'est plus reliée à Meetr (elle a été coupée depuis Meetr). Reliez-la de nouveau avec un nouveau code."
                 );
             } else if (surErreur) {
-                surErreur(message);
+                surErreur(message, e);
             } else {
                 this.fenetre?.erreur(message);
             }
@@ -494,18 +505,79 @@ export class MeetrCaisse {
         });
     }
 
-    /** meetr.fr dans un nouvel onglet. Navigateur qui le bloque : l'adresse a taper ailleurs. */
-    ouvrirInscription() {
+    /** Une page de meetr.fr dans un nouvel onglet. Navigateur qui le bloque : le message dit ou aller. */
+    ouvrirPage(adresse, sinon) {
         // Pas de "noopener" dans window.open : il renverrait toujours null et
         // on ne saurait plus si l'onglet a ete bloque (kiosque, appli mobile).
-        const onglet = window.open(INSCRIPTION_MEETR, "_blank");
+        const onglet = window.open(adresse, "_blank");
         if (onglet) {
             onglet.opener = null;
         } else {
-            this.fenetre?.erreur(
-                "La caisse n'a pas pu ouvrir la page. Sur un ordinateur ou un téléphone, allez sur meetr.fr/register pour créer votre compte, puis revenez ici avec le code."
+            this.fenetre?.erreur(sinon);
+        }
+    }
+
+    ouvrirInscription() {
+        this.ouvrirPage(
+            INSCRIPTION_MEETR,
+            "La caisse n'a pas pu ouvrir la page. Sur un ordinateur ou un téléphone, allez sur meetr.fr/register pour créer votre compte, puis revenez ici avec le code."
+        );
+    }
+
+    ouvrirCarte() {
+        this.ouvrirPage(
+            CARTE_MEETR,
+            "La caisse n'a pas pu ouvrir la page. Sur un ordinateur ou un téléphone, connectez-vous à Meetr sur meetr.fr/billing pour enregistrer votre carte bancaire."
+        );
+    }
+
+    boutonCarte(libelle, classe = "btn btn-dark o_meetr_inscrire") {
+        return el("button", { type: "button", class: classe, onclick: () => this.ouvrirCarte() }, libelle);
+    }
+
+    /** Ce qui change l'ecran de recherche : inscriptions fermees, clients offerts quand il en reste peu. */
+    static etatOfferts(commerce) {
+        const acces = commerce?.acces || {};
+        const n = acces.clients_offerts;
+        return String(acces.nouveaux_clients === false) + "/" + (typeof n === "number" && n <= PREVENIR_OFFERTS ? n : "-");
+    }
+
+    /**
+     * Clients offerts et carte bancaire (1.1.3). Meetr donne ses 5 premiers
+     * clients au commerce, puis demande sa carte bancaire pour en inscrire
+     * d'autres (acces.clients_offerts, nul quand le commerce a deja un
+     * acces payant). Il en reste peu : une ligne discrete. Plus aucun : le
+     * bloc qui explique et mene a meetr.fr. Rien a regler dans Odoo.
+     */
+    blocOfferts() {
+        const n = this.commerce?.acces?.clients_offerts;
+        if (typeof n !== "number" || n > PREVENIR_OFFERTS) {
+            return null;
+        }
+        if (n <= 0) {
+            return el(
+                "div",
+                { class: "o_meetr_inscription o_meetr_carte_requise" },
+                el(
+                    "p",
+                    {},
+                    el("strong", {}, "Vos 5 clients offerts sont inscrits."),
+                    " Pour inscrire de nouveaux clients, enregistrez votre carte bancaire sur meetr.fr : 0,80 € HT par nouveau client, une seule fois, sans abonnement. Vos clients déjà inscrits continuent de cumuler."
+                ),
+                this.boutonCarte("Enregistrer ma carte sur meetr.fr")
             );
         }
+        return el(
+            "div",
+            { class: "o_meetr_offerts" },
+            el(
+                "p",
+                {},
+                el("strong", {}, n === 1 ? "Plus qu'un client offert." : "Plus que " + n + " clients offerts."),
+                " Enregistrez votre carte bancaire sur meetr.fr pour continuer à inscrire de nouveaux clients."
+            ),
+            this.boutonCarte("Enregistrer ma carte", "btn btn-link o_meetr_lien_carte")
+        );
     }
 
     async relier(codeTape, nomTape) {
@@ -646,9 +718,11 @@ export class MeetrCaisse {
             }
         });
         const inscrire = this.commerce?.acces?.nouveaux_clients !== false;
+        const etatAvant = MeetrCaisse.etatOfferts(this.commerce);
         this.fenetre.ecran({
             titre: "Client Meetr",
             corps: [
+                this.blocOfferts(),
                 el("p", {}, "Scannez le QR du client, ou tapez son nom ou le code écrit sous son QR."),
                 champ,
                 etat,
@@ -668,11 +742,13 @@ export class MeetrCaisse {
         if (valeur) {
             this.planifierRecherche(recherche);
         }
-        if (!this.commerce) {
+        // Commerce jamais lu, ou relu il y a plus de 10 minutes, ou un passage
+        // est parti depuis (commerceLu remis a zero) : on le relit, et l'ecran
+        // change si les inscriptions ou les clients offerts ont bouge.
+        if (!this.commerce || Date.now() - this.commerceLu >= 600000) {
             this.chargerCommerce()
                 .then((c) => {
-                    // Inscriptions fermees : le bouton disparait.
-                    if (c?.acces?.nouveaux_clients === false && this.fenetre?.titre.textContent === "Client Meetr") {
+                    if (MeetrCaisse.etatOfferts(c) !== etatAvant && this.fenetre?.titre.textContent === "Client Meetr") {
                         this.ecranClient(message, champ.value);
                     }
                 })
@@ -909,8 +985,13 @@ export class MeetrCaisse {
             corps.push(
                 el(
                     "div",
-                    { class: "o_meetr_alerte" },
-                    "Premier passage chez vous, mais l'inscription de nouveaux clients n'est pas ouverte sur votre compte Meetr pour le moment : ce passage ne sera pas validé."
+                    { class: "o_meetr_alerte o_meetr_alerte_carte" },
+                    el(
+                        "p",
+                        {},
+                        "Premier passage chez vous : vos 5 clients offerts sont déjà inscrits. Ce client pourra l'être une fois votre carte bancaire enregistrée sur meetr.fr. Ce passage ne sera pas validé."
+                    ),
+                    this.boutonCarte("Enregistrer ma carte sur meetr.fr")
                 )
             );
         }
@@ -1405,6 +1486,7 @@ export class MeetrCaisse {
         this.fenetre.ecran({
             titre: "Nouveau client Meetr",
             corps: [
+                this.blocOfferts(),
                 el("div", { class: "o_meetr_deux" }, prenom.bloc, nom.bloc),
                 email.bloc,
                 el("div", { class: "o_meetr_deux" }, telephone.bloc, anniversaire.bloc),
@@ -1475,7 +1557,8 @@ export class MeetrCaisse {
                     reference: order.uuid,
                 },
             });
-            const commerce = await this.chargerCommerce().catch(() => null);
+            // Relu : un client offert de moins.
+            const commerce = await this.chargerCommerce(true).catch(() => null);
             const prenom = r.consumer_name || champs.prenom;
             this.garderEtat(order, {
                 client: { code: null, prenom, deja_client: true },
@@ -1494,6 +1577,15 @@ export class MeetrCaisse {
                     this.resumePassage(r, prenom),
             });
             this.ecranFiche();
+        }, (message, e) => {
+            if (e?.raison === "card_required") {
+                // Le dernier client offert vient d'etre pris : la carte est demandee.
+                this.chargerCommerce(true)
+                    .catch(() => null)
+                    .then(() => this.ecranClient("Ce client n'a pas été inscrit : votre carte bancaire est demandée."));
+            } else {
+                this.fenetre?.erreur(message);
+            }
         });
     }
 
@@ -1595,6 +1687,8 @@ export class MeetrCaisse {
                             corps: { code: e.code, montant: e.montant, reference: e.reference },
                         });
                         this.file.retirer(e.reference);
+                        // Un premier passage prend un client offert : commerce a relire.
+                        this.commerceLu = 0;
                         const lignes = this.lignesTicket(r);
                         if (lignes) {
                             Tickets.ecrire(e.reference, { prenom: e.prenom, lignes });
