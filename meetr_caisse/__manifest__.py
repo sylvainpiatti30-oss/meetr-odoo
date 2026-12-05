@@ -17,7 +17,7 @@
 # 'currency'. Le commercant paie Meetr directement, jamais par Odoo.
 {
     'name': 'Meetr Loyalty for POS',
-    'version': '20.0.1.1.3',
+    'version': '20.0.1.1.4',
     'summary': 'Meetr loyalty card in the Point of Sale: find the customer by QR code or name, give the reward as a discount, record the visit at payment',
     'description': "Links the Point of Sale to Meetr with the code shown in Meetr (Ma caisse tile of the dashboard). The cashier finds the customer by QR code (barcode scanner or camera) or by name, sees their stamps, points or cash back, gives the reward as a discount before payment, and the visit is recorded when the sale is paid. The receipt shows the customer's first name and new balance. The module screens are in French. Requires a Meetr merchant account (meetr.fr). Learn more: meetr.fr/odoo. Data sent to Meetr (api.meetr.fr), only once the till is linked, and for sales with a Meetr customer: customer code or the text typed to search for them, sale amount including taxes and reference, reward used; for a new customer signed up with their consent: first name, last name, email, and if given phone number and date of birth. Item details are not sent. Privacy policy: meetr.fr/confidentialite",
     'author': 'Meetr',

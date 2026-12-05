@@ -293,8 +293,10 @@ export function codeClient(brut) {
 export function codeDuQr(brut) {
     const m = String(brut || "")
         .trim()
-        .match(/^(?:MEETR|MC)\W?([A-Z0-9]{8})$/i);
-    return m ? m[1].toUpperCase() : null;
+        .match(/^(?:MEETR|MC)\W?([A-Z0-9]{4}-?[A-Z0-9]{4})$/i);
+    // Les comptes les plus anciens ont un code « XXXX-XXXX » : leur QR est
+    // « MEETR:7HBW-HQU4 ». Meetr lit les deux formes, la caisse envoie 8 caracteres.
+    return m ? m[1].replace("-", "").toUpperCase() : null;
 }
 
 export function codeAppairage(brut) {

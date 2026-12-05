@@ -146,6 +146,7 @@ export async function poserRemise(pos, order, { type, valeur, base, libelle, cle
             if (existante.full_product_name !== libelle) {
                 existante.full_product_name = libelle;
             }
+            marquerPrixCalcule(existante);
             resultat.push(existante);
             continue;
         }
@@ -164,6 +165,7 @@ export async function poserRemise(pos, order, { type, valeur, base, libelle, cle
         );
         if (ligne) {
             ligne.full_product_name = libelle;
+            marquerPrixCalcule(ligne);
             resultat.push(ligne);
         }
     }
@@ -176,6 +178,20 @@ export async function poserRemise(pos, order, { type, valeur, base, libelle, cle
         order.selectOrderline?.(avant);
     }
     return resultat;
+}
+
+/**
+ * Prix calcule par Meetr, pas saisi par le caissier. Odoo marque « manual »
+ * toute ligne creee avec un prix : en France, le module de certification
+ * (l10n_fr_pos_cert) imprime alors « Ancien prix unitaire 0,00 € » sous la
+ * remise (essai Odoo Online du 2026-12-05). « automatic » est la valeur
+ * d'Odoo pour un prix pose par un programme (frais de service, retours) :
+ * jamais recalcule (seul « original » l'est), jamais affiche comme modifie.
+ */
+function marquerPrixCalcule(ligne) {
+    if (ligne.price_type !== "automatic") {
+        ligne.price_type = "automatic";
+    }
 }
 
 export function retirerLignes(lignes) {
