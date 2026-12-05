@@ -18,8 +18,8 @@
  *  - la vente (PosOrder, 1.1.4) : une remise Meetr ne compte ni dans le
  *    « Nombre total d'articles » du ticket, ni dans le total des remises
  *    d'Odoo ;
- *  - l'ecran de connexion (LoginScreen, 1.1.4) : la caisse verrouillee
- *    ferme la fenetre Meetr.
+ *  - l'ecran de veille (SaverScreen, 1.1.5) et l'ecran de connexion
+ *    (LoginScreen, 1.1.4) : la caisse verrouillee ferme la fenetre Meetr.
  *
  * Une erreur de Meetr ne doit jamais bloquer la caisse : chaque branchement
  * rend la main a Odoo quoi qu'il arrive.
@@ -30,6 +30,7 @@ import { PosStore } from "@point_of_sale/app/services/pos_store";
 import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
 import { PosOrder } from "@point_of_sale/app/models/pos_order";
 import { LoginScreen } from "@point_of_sale/app/screens/login_screen/login_screen";
+import { SaverScreen } from "@point_of_sale/app/screens/saver_screen/saver_screen";
 import { BarcodeReader } from "@point_of_sale/app/services/barcode_reader_service";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { codeDuQr } from "@meetr_caisse/meetr_api";
@@ -153,15 +154,32 @@ patch(PosOrder.prototype, {
     },
 });
 
+/** Caisse verrouillee : la fenetre Meetr (cagnotte, nom du client) ne reste pas a l'ecran. */
+function fermerFenetreMeetr() {
+    try {
+        caisse?.fenetre?.fermer();
+    } catch (e) {
+        console.error("Meetr", e);
+    }
+}
+
 patch(LoginScreen.prototype, {
-    /** Caisse verrouillee : la fenetre Meetr ne reste pas par-dessus l'ecran de connexion. */
     setup() {
         super.setup(...arguments);
-        try {
-            caisse?.fenetre?.fermer();
-        } catch (e) {
-            console.error("Meetr", e);
-        }
+        fermerFenetreMeetr();
+    },
+});
+
+/**
+ * Ecran de veille (1.1.5) : apres 3 minutes sans geste, Odoo oublie le
+ * caissier et passe par lui AVANT l'ecran de connexion. La 1.1.4 ne fermait
+ * la fenetre qu'a la connexion : elle restait sur la veille (essai Odoo
+ * Online du 2026-12-05). Odoo y ferme ses propres fenetres, pas la notre.
+ */
+patch(SaverScreen.prototype, {
+    setup() {
+        super.setup(...arguments);
+        fermerFenetreMeetr();
     },
 });
 
