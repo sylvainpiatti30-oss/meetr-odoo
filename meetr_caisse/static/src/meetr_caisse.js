@@ -14,7 +14,12 @@
  *    que le ticket porte le solde du client (meetr_ticket.js, propre a
  *    chaque version : l'impression du ticket a change entre 19 et 20) ;
  *  - le nom des lignes de remise (« Meetr : 1 café offert ») a l'ecran, sur
- *    le ticket, et apres un rechargement de la page.
+ *    le ticket, et apres un rechargement de la page ;
+ *  - la vente (PosOrder, 1.1.4) : une remise Meetr ne compte ni dans le
+ *    « Nombre total d'articles » du ticket, ni dans le total des remises
+ *    d'Odoo ;
+ *  - l'ecran de connexion (LoginScreen, 1.1.4) : la caisse verrouillee
+ *    ferme la fenetre Meetr.
  *
  * Une erreur de Meetr ne doit jamais bloquer la caisse : chaque branchement
  * rend la main a Odoo quoi qu'il arrive.
@@ -23,6 +28,8 @@ import { patch } from "@web/core/utils/patch";
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { PosStore } from "@point_of_sale/app/services/pos_store";
 import { PosOrderline } from "@point_of_sale/app/models/pos_order_line";
+import { PosOrder } from "@point_of_sale/app/models/pos_order";
+import { LoginScreen } from "@point_of_sale/app/screens/login_screen/login_screen";
 import { BarcodeReader } from "@point_of_sale/app/services/barcode_reader_service";
 import OrderPaymentValidation from "@point_of_sale/app/utils/order_payment_validation";
 import { codeDuQr } from "@meetr_caisse/meetr_api";
@@ -125,6 +132,35 @@ patch(OrderPaymentValidation.prototype, {
             } catch (e) {
                 console.error("Meetr : passage non envoyé", e);
             }
+        }
+    },
+});
+
+patch(PosOrder.prototype, {
+    /** « Nombre total d'articles » du ticket (Odoo 20) : une remise Meetr n'est pas un article. */
+    _isItemCountExcludedLine(line) {
+        return super._isItemCountExcludedLine?.(...arguments) || estLigneMeetr(line);
+    },
+    /** Total des remises d'Odoo : celles de Meetr restent a part, comme avant la 1.1.4. */
+    _getIgnoredProductIdsTotalDiscount() {
+        const ids = super._getIgnoredProductIdsTotalDiscount(...arguments);
+        try {
+            const id = caisse ? produitRemise(caisse.pos)?.id : null;
+            return id && !ids.includes(id) ? [...ids, id] : ids;
+        } catch {
+            return ids;
+        }
+    },
+});
+
+patch(LoginScreen.prototype, {
+    /** Caisse verrouillee : la fenetre Meetr ne reste pas par-dessus l'ecran de connexion. */
+    setup() {
+        super.setup(...arguments);
+        try {
+            caisse?.fenetre?.fermer();
+        } catch (e) {
+            console.error("Meetr", e);
         }
     },
 });

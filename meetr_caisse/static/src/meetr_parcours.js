@@ -59,7 +59,7 @@ const INSCRIPTION_MEETR = "https://meetr.fr/register?utm_source=odoo&utm_medium=
  * de connexion puis par le tableau de bord, qui ouvre ce meme formulaire
  * quand la carte est demandee. Jamais de paiement dans Odoo.
  */
-const CARTE_MEETR = "https://meetr.fr/billing?utm_source=odoo&utm_medium=caisse&utm_campaign=carte_bancaire";
+const CARTE_MEETR = "https://meetr.fr/subscription?utm_source=odoo&utm_medium=caisse&utm_campaign=carte_bancaire";
 
 /** Clients offerts restants a partir desquels la caisse previent (acces.clients_offerts). */
 const PREVENIR_OFFERTS = 2;
@@ -527,7 +527,7 @@ export class MeetrCaisse {
     ouvrirCarte() {
         this.ouvrirPage(
             CARTE_MEETR,
-            "La caisse n'a pas pu ouvrir la page. Sur un ordinateur ou un téléphone, connectez-vous à Meetr sur meetr.fr/billing pour enregistrer votre carte bancaire."
+            "La caisse n'a pas pu ouvrir la page. Sur un ordinateur ou un téléphone, connectez-vous à Meetr sur meetr.fr/subscription pour enregistrer votre carte bancaire."
         );
     }
 
@@ -1009,15 +1009,20 @@ export class MeetrCaisse {
                 )
             );
         }
-        corps.push(
-            el(
-                "p",
-                { class: "o_meetr_note" },
-                etat.inscrit
-                    ? "Inscription faite : son premier passage est déjà validé."
-                    : "Le passage sera validé à l'encaissement de cette vente."
-            )
-        );
+        // Client refuse (5 clients offerts atteints, pas de carte) : l'alerte
+        // dit deja « Ce passage ne sera pas validé. », la note dirait le
+        // contraire (essai Odoo Online, partie B, 2026-12-05).
+        if (!(etat.nouveau_client_refuse && !etat.inscrit)) {
+            corps.push(
+                el(
+                    "p",
+                    { class: "o_meetr_note" },
+                    etat.inscrit
+                        ? (etat.dejaClientIci ? "Passage validé." : "Inscription faite : son premier passage est déjà validé.")
+                        : "Le passage sera validé à l'encaissement de cette vente."
+                )
+            );
+        }
         this.fenetre.ecran({
             titre: "Client Meetr",
             corps,
@@ -1561,10 +1566,15 @@ export class MeetrCaisse {
             const commerce = await this.chargerCommerce(true).catch(() => null);
             const prenom = r.consumer_name || champs.prenom;
             this.garderEtat(order, {
-                client: { code: null, prenom, deja_client: true },
+                // Son code, rendu par Meetr : son QR relu sur cette vente rouvre
+                // sa fiche, et ses recompenses restent utilisables.
+                client: { code: codeClient(r.code), prenom, deja_client: true },
                 carte: commerce?.carte || null,
                 fidelite: {},
                 inscrit: true,
+                // Compte retrouve par son adresse ET carte deja dans son wallet :
+                // il etait deja client de ce commerce, ce n'est pas son premier passage.
+                dejaClientIci: !!r.reused_account && r.saved_card === false,
                 ticket: this.lignesTicket(r),
                 recompenses: [],
                 pourcentage: 0,
@@ -1821,7 +1831,9 @@ export class MeetrCaisse {
         if (r.card_type === "cashback") {
             const p = r.panier || {};
             if (p.statut && p.statut >= 300) {
-                return `Passage de ${qui} validé, mais la cagnotte n'a pas été créditée : ${p.message || "erreur Meetr"}.`;
+                // Le message de Meetr finit deja par un point : pas de « .. ».
+                const raison = String(p.message || "erreur Meetr").replace(/[.\s]+$/, "");
+                return `Passage de ${qui} validé, mais la cagnotte n'a pas été créditée : ${raison}.`;
             }
             return p.credit_cents !== undefined
                 ? `${qui} : +${centimesEnEuros(p.credit_cents)} de cagnotte, ${centimesEnEuros(p.solde_cents)} en tout.`
