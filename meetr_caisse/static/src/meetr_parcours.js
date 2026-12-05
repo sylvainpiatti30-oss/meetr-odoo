@@ -1508,7 +1508,7 @@ export class MeetrCaisse {
                 el(
                     "p",
                     { class: "o_meetr_note" },
-                    "Il reçoit un e-mail de Meetr pour retrouver sa carte. Son premier passage est validé tout de suite" +
+                    "Il reçoit un e-mail de Meetr pour retrouver sa carte. Son passage est validé tout de suite" +
                         (montant > 0 ? ", avec le montant actuel de la vente (" + euros(montant) + ")" : "") +
                         " : ajoutez d'abord tous les articles."
                 ),
